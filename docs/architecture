@@ -1,0 +1,33 @@
+digraph "Food Wastage AI System Pipeline" {
+	graph [fontcolor="#2D3436" fontname="Sans-Serif" fontsize=15 label="Food Wastage AI System Pipeline" nodesep=0.60 pad=2.0 rankdir=LR ranksep=0.75 splines=ortho]
+	node [fixedsize=true fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 height=1.4 imagescale=true labelloc=b shape=box style=rounded width=1.4]
+	edge [color="#7B8894"]
+	"7f772274a4724e928240c3b1655ee274" [label="User Dashboard" height=1.9 image="C:\Users\pradu\AppData\Local\Programs\Python\Python311\Lib\site-packages\resources/onprem/client\user.png" shape=none]
+	"66f080a525af4ae3a73135e7774353b3" -> "5b93bca03cbd4ae79e54f6dd6c4e043d" [label=Visualizes dir=none fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	subgraph "cluster_Frontend (Vite / React)" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Frontend (Vite / React)" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		"66f080a525af4ae3a73135e7774353b3" [label="Web Interface" height=1.9 image="C:\Users\pradu\AppData\Local\Programs\Python\Python311\Lib\site-packages\resources/programming/framework\react.png" shape=none]
+		"5b93bca03cbd4ae79e54f6dd6c4e043d" [label="Canvas Bounding Boxes" height=1.9 image="C:\Users\pradu\AppData\Local\Programs\Python\Python311\Lib\site-packages\resources/generic/device\mobile.png" shape=none]
+	}
+	subgraph "cluster_Backend (FastAPI)" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Backend (FastAPI)" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		e850a77f72d947aead5529a2d1c2130c [label="API Gateway" height=1.9 image="C:\Users\pradu\AppData\Local\Programs\Python\Python311\Lib\site-packages\resources/programming/framework\fastapi.png" shape=none]
+		"37bb2bb33ee741baa5d5a2abcebfd753" [label="Recipe Engine" height=1.9 image="C:\Users\pradu\AppData\Local\Programs\Python\Python311\Lib\site-packages\resources/onprem/compute\server.png" shape=none]
+		"8336e248b5de4b99a8e65380915e8136" [label="Sustainability Engine" height=1.9 image="C:\Users\pradu\AppData\Local\Programs\Python\Python311\Lib\site-packages\resources/onprem/compute\server.png" shape=none]
+	}
+	subgraph "cluster_AI / ML Pipeline" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="AI / ML Pipeline" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		"7ed6ab1084e542d2aea084eb3663c417" [label="YOLOv8 Detection" height=1.9 image="C:\Users\pradu\AppData\Local\Programs\Python\Python311\Lib\site-packages\resources/onprem/mlops\mlflow.png" shape=none]
+		dbe2a987cb8d485db0590403d298f8c2 [label="Freshness CNN" height=1.9 image="C:\Users\pradu\AppData\Local\Programs\Python\Python311\Lib\site-packages\resources/onprem/mlops\mlflow.png" shape=none]
+		"86d5afbf3f7842029ee51f50acafcfc4" [label="Waste Risk RF" height=1.9 image="C:\Users\pradu\AppData\Local\Programs\Python\Python311\Lib\site-packages\resources/onprem/mlops\mlflow.png" shape=none]
+	}
+	"7f772274a4724e928240c3b1655ee274" -> "66f080a525af4ae3a73135e7774353b3" [label="Upload Image" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"66f080a525af4ae3a73135e7774353b3" -> e850a77f72d947aead5529a2d1c2130c [label="POST /upload-image" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	e850a77f72d947aead5529a2d1c2130c -> "7ed6ab1084e542d2aea084eb3663c417" [label="Finds Boxes" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"7ed6ab1084e542d2aea084eb3663c417" -> dbe2a987cb8d485db0590403d298f8c2 [label="Crops Objects" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	dbe2a987cb8d485db0590403d298f8c2 -> e850a77f72d947aead5529a2d1c2130c [label="(Ingredient, Freshness)" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	e850a77f72d947aead5529a2d1c2130c -> "86d5afbf3f7842029ee51f50acafcfc4" [label="Calculates Risk" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	e850a77f72d947aead5529a2d1c2130c -> "37bb2bb33ee741baa5d5a2abcebfd753" [label="Generates Meals" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	e850a77f72d947aead5529a2d1c2130c -> "8336e248b5de4b99a8e65380915e8136" [label="Scores Impact" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	e850a77f72d947aead5529a2d1c2130c -> "66f080a525af4ae3a73135e7774353b3" [label="JSON Response" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+}

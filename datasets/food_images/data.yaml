@@ -1,0 +1,6 @@
+path: ../datasets/food_images
+train: images/train
+val: images/val
+
+nc: 9
+names: ['banana', 'apple', 'tomato', 'milk', 'egg', 'bread', 'spinach', 'onion', 'potato']
